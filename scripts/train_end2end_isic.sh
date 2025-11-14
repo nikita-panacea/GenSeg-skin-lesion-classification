@@ -1,10 +1,18 @@
-python running_files/train_end2end_isic.py \
-    --model pix2pix  \
+#!/usr/bin/env bash
+# train_end2end_isic.sh — run end-to-end training (pix2pix + classifier)
+# Usage: ./train_end2end_isic.sh
+
+# Path to python and script (adjust if needed)
+PYTHON=python
+SCRIPT=running_files/train_end2end_isic.py
+
+$PYTHON $SCRIPT \
+    --model pix2pix \
     --is_train True \
     --cuda True \
     --gpu_ids 0 \
     --cuda_index 0 \
-    --dataroot /data2/li/workspace/data/ISIC2018/train \
+    --dataroot /home/ubuntu/Documents/Nikita/skin_malignancy_dataset \
     --amp \
     --loss_lambda 1.0 \
     --n_epochs 10000 \
@@ -18,4 +26,7 @@ python running_files/train_end2end_isic.py \
     --input_nc 1 \
     --batch_size 2 \
     --seg_model unet \
-    --unet_learning_rate 1e-5
+    --unet_learning_rate 1e-5 \
+    --load_G /home/ubuntu/Documents/Nikita/GenSeg/pix2pix_ckpts/best_net_G.pth \
+    --load_D /home/ubuntu/Documents/Nikita/GenSeg/pix2pix_ckpts/best_net_D.pth
+    # --densenet_pretrained \
