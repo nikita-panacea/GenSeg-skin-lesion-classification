@@ -1,7 +1,11 @@
-checkpoint*
+Xcheckpoint*
 wandb
 model_soups*
 soup_result
 */__pycache__
 *.pth
+*.pkl
+*/checkpoint
+*/PanDerm
+
 
